@@ -6,12 +6,12 @@ import argparse
 import os
 import re
 import sys
+import tomllib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Final, MutableMapping, Optional
 
 import requirements
-import toml
 
 from oneup import __version__
 from oneup.output import ERROR_STR, ONEUP_STR, style_requirements_specs, to_bold
@@ -245,9 +245,10 @@ def scan_file(requirements_file_path: Path, n_threads: int) -> None:
 
     elif file_name == PYPROJECT_TOML:
         try:
-            parsed_toml = toml.load(requirements_file_path)
+            with open(requirements_file_path, "rb") as pyproject_file:
+                parsed_toml = tomllib.load(pyproject_file)
             dependencies = get_dependencies_from_pyproject_file(parsed_toml)
-        except toml.TomlDecodeError as e:
+        except (OSError, tomllib.TOMLDecodeError, UnicodeDecodeError) as e:
             print(f"{ERROR_STR}: could not parse {requirements_file_path}: {e}")
             sys.exit(1)
 
