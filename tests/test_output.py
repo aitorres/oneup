@@ -10,7 +10,7 @@ def test_constants() -> None:
     Test that ensures that output constants are properly formatted
     """
 
-    assert output.ERROR_STR == "\x1b[1m\x1b[31mERROR\x1b[0m"
+    assert output.ERROR_STR == "\x1b[1;31mERROR\x1b[0m"
     assert output.ONEUP_STR == "\x1b[1moneup\x1b[0m"
 
 

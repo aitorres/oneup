@@ -86,7 +86,7 @@ def test_print_project_latest_version_for_right_version(
     assert out == (
         "\x1b[1mpackage-name\x1b[0m's latest version is: "
         "\x1b[1m1.2.0\x1b[0m, you currently have \x1b[1m1.1.0\x1b[0m "
-        "(\x1b[1m\x1b[33mversion mismatch\x1b[0m) (https://pypi.org)\n"
+        "(\x1b[1;33mversion mismatch\x1b[0m) (https://pypi.org)\n"
     )
 
 
@@ -109,7 +109,7 @@ def test_print_project_latest_version_for_right_version_with_match(
     assert out == (
         "\x1b[1mpackage-name\x1b[0m's latest version is: "
         "\x1b[1m1.2.0\x1b[0m, you currently have \x1b[1m1.2.0\x1b[0m "
-        "(\x1b[1m\x1b[32mversion match\x1b[0m) (https://pypi.org)\n"
+        "(\x1b[1;32mversion match\x1b[0m) (https://pypi.org)\n"
     )
 
 
