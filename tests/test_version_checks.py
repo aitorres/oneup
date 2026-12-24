@@ -62,7 +62,7 @@ def test_print_project_latest_version_for_python(capfd: pytest.CaptureFixture) -
     if the specified package is python
     """
 
-    version_checks.print_project_latest_version_and_url("python", "3.10")
+    version_checks.print_project_latest_version_and_url("python", "3.11")
     out, _ = capfd.readouterr()
     assert out == ""
 
