@@ -19,14 +19,18 @@ def get_project_latest_version_and_url(project_name: str) -> Optional[tuple[str,
     in PyPI. Will return `None` if the version can't be fetched.
     """
 
-    response = requests.get(
-        PYPI_API_PROJECT_URL.format(project_name=project_name), timeout=REQUEST_TIMEOUT
-    )
+    try:
+        response = requests.get(
+            PYPI_API_PROJECT_URL.format(project_name=project_name),
+            timeout=REQUEST_TIMEOUT,
+        )
+        if response.status_code != 200:
+            return None
 
-    if response.status_code != 200:
+        response_json = response.json()
+    except requests.exceptions.RequestException:
         return None
 
-    response_json = response.json()
     return (response_json["info"]["version"], response_json["info"]["home_page"])
 
 
