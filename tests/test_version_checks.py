@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import pytest
+import requests
 
 from oneup import version_checks
 
@@ -185,3 +186,13 @@ def test_is_version_match() -> None:
     assert not version_checks.is_version_match("1.2.0", "1.1.0")
     assert not version_checks.is_version_match("3.2.0", "~=3.1.3")
     assert version_checks.is_version_match("1.2.0", None) is None
+
+
+def test_timeout_returns_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A timed-out lookup should be handled like an unavailable project."""
+
+    def timeout(*_args: Any, **_kwargs: Any) -> None:
+        raise requests.exceptions.ReadTimeout()
+
+    monkeypatch.setattr(requests, "get", timeout)
+    assert version_checks.get_project_latest_version_and_url("slowpkg") is None
